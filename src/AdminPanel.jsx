@@ -164,14 +164,14 @@ function AdminPanel({
             </div>
 
             <h3>{currentChart.title}</h3>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', height: '250px', paddingTop: '20px', borderBottom: '2px solid #134E33' }}>
+            <div className="admin-chart-area">
               {currentChart.values.map((val, idx) => {
                 const barHeight = (val / maxChartValue) * 80; 
                 return (
-                  <div key={idx} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 1 }}>
-                    <span style={{ fontSize: '13px', fontWeight: 'bold', marginBottom: '5px' }}>{val > 0 ? `${val}` : '0'}</span>
-                    <div style={{ width: '40px', height: val > 0 ? `${barHeight}%` : '4px', backgroundColor: val > 0 ? currentChart.color : '#E5EAE6', borderRadius: '4px 4px 0 0', transition: 'height 0.3s ease' }}></div>
-                    <span style={{ fontSize: '14px', marginTop: '10px', fontWeight: '500' }}>{currentChart.labels[idx]}</span>
+                  <div key={idx} className="admin-chart-col">
+                    <span className="admin-chart-value">{val > 0 ? `${val}` : '0'}</span>
+                    <div className="admin-chart-bar" style={{ height: val > 0 ? `${barHeight}%` : '4px', backgroundColor: val > 0 ? currentChart.color : '#E5EAE6' }}></div>
+                    <span className="admin-chart-label">{currentChart.labels[idx]}</span>
                   </div>
                 );
               })}
@@ -182,31 +182,31 @@ function AdminPanel({
 
       {activeTab === 'products' && (
         <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-            <div style={{ display: 'flex', gap: '15px' }}>
-              <button className="admin-tab-btn" style={{ backgroundColor: '#00A352', color: '#fff', borderColor: '#00A352' }} onClick={() => setShowAddForm(!showAddForm)}>
+          <div className="admin-products-toolbar">
+            <div className="admin-products-actions">
+              <button className="admin-tab-btn" onClick={() => setShowAddForm(!showAddForm)}>
                 {showAddForm ? 'Закрыть форму' : 'Добавить новый товар'}
               </button>
               <button className="admin-tab-btn" onClick={handleRefreshDatabase} disabled={isRefreshing}>
                 {isRefreshing ? 'Синхронизация...' : 'Обновить прайс-лист'}
               </button>
             </div>
-            <h3 style={{ margin: 0, color: '#134E33' }}>Всего позиций в каталоге: {allProducts.length}</h3>
+            <h3 className="admin-products-count">Всего позиций в каталоге: {allProducts.length}</h3>
           </div>
 
           {showAddForm && (
-            <form onSubmit={handleSubmitNewProduct} style={{ background: '#fff', border: '1px solid #c3ebd4', padding: '20px', borderRadius: '12px', marginBottom: '25px' }}>
-              <h3 className="font-cormorant" style={{ fontSize: '22px', margin: '0 0 15px 0' }}>Добавление новой позиции в систему каталогов</h3>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '15px', marginBottom: '15px' }}>
-                <input type="text" placeholder="Название товара" value={newProdName} onChange={(e) => setNewProdName(e.target.value)} required style={{ padding: '8px 12px', border: '1px solid #ccc', borderRadius: '6px', flex: 1 }} />
-                <input type="text" placeholder="Цена в ₽" value={newProdPrice} onChange={(e) => setNewProdPrice(e.target.value)} required style={{ padding: '8px 12px', border: '1px solid #ccc', borderRadius: '6px', width: '150px' }} />
-                <select value={newProdCategory} onChange={(e) => setNewProdCategory(e.target.value)} style={{ padding: '8px 12px', border: '1px solid #ccc', borderRadius: '6px' }}>
+            <form onSubmit={handleSubmitNewProduct} className="admin-add-form">
+              <h3 className="font-cormorant admin-add-form-title">Добавление новой позиции в систему каталогов</h3>
+              <div className="admin-add-form-fields">
+                <input type="text" placeholder="Название товара" value={newProdName} onChange={(e) => setNewProdName(e.target.value)} required className="admin-add-form-input admin-add-form-input-grow" />
+                <input type="text" placeholder="Цена в ₽" value={newProdPrice} onChange={(e) => setNewProdPrice(e.target.value)} required className="admin-add-form-input admin-add-form-input-price" />
+                <select value={newProdCategory} onChange={(e) => setNewProdCategory(e.target.value)} className="admin-add-form-input">
                   <option value="plants">Комнатные растения</option>
                   <option value="pots">Дизайнерские кашпо</option>
                   <option value="care">Товары для ухода</option>
                   <option value="fertilizers">Минеральные удобрения</option>
                 </select>
-                <input type="text" placeholder="Путь к фото (авто-транслит, если пусто)" value={newProdImg} onChange={(e) => setNewProdImg(e.target.value)} style={{ padding: '8px 12px', border: '1px solid #ccc', borderRadius: '6px', flex: 1 }} />
+                <input type="text" placeholder="Путь к фото (авто-транслит, если пусто)" value={newProdImg} onChange={(e) => setNewProdImg(e.target.value)} className="admin-add-form-input admin-add-form-input-grow" />
               </div>
               <button type="submit" className="admin-update-status-btn">СОХРАНИТЬ И СИНХРОНИЗИРОВАТЬ</button>
             </form>
@@ -232,10 +232,10 @@ function AdminPanel({
                   return (
                     <tr key={product.id}>
                       <td>#{product.id}</td>
-                      <td style={{ fontWeight: '500' }}>{product.name}</td>
+                      <td className="admin-cell-name">{product.name}</td>
 
                       {/* Инпут базовой цены */}
-                      <td style={{ whiteSpace: 'nowrap' }}>
+                      <td className="admin-cell-nowrap">
                         <input 
                           type="text" 
                           value={product.price}
@@ -247,7 +247,7 @@ function AdminPanel({
                           }}
                         /> ₽
                       </td>
-                      <td style={{ whiteSpace: 'nowrap' }}>
+                      <td className="admin-cell-nowrap">
                         <input 
                           type="number" 
                           min="0" 
@@ -260,7 +260,7 @@ function AdminPanel({
                         /> %
                       </td>
 
-                      <td style={{ fontWeight: 'bold', color: discount > 0 ? '#d9534f' : '#134E33' }}>
+                      <td className={`admin-cell-final-price ${discount > 0 ? 'discounted' : ''}`}>
                         {finalPrice} ₽
                       </td>
                     </tr>
@@ -378,7 +378,7 @@ function AdminPanel({
         <div className="admin-orders-container">
           <h2 className="admin-section-title font-cormorant">Обращения и вопросы от клиентов (из БД)</h2>
           {(!contactsRequests || contactsRequests.length === 0) ? (
-            <p style={{ textAlign: 'center', color: '#666' }}>Новых обращений со страницы Контакты нет.</p>
+            <p className="admin-empty-text">Новых обращений со страницы Контакты нет.</p>
           ) : (
             <div className="admin-orders-list">
               {contactsRequests.map((req) => (
@@ -390,17 +390,16 @@ function AdminPanel({
                   
                   <div className="admin-order-body">
                     <p><strong>Имя отправителя:</strong> {req.name}</p>
-                    <p><strong>Email / Телефон для связи:</strong> <span style={{ color: '#00A352', fontWeight: 'bold' }}>{req.contact}</span></p>
-                    <div className="admin-order-delivery-text" style={{ borderLeftColor: '#d9534f' }}>
+                    <p><strong>Email / Телефон для связи:</strong> <span className="admin-request-contact">{req.contact}</span></p>
+                    <div className="admin-order-delivery-text admin-request-text">
                       <strong>Текст сообщения:</strong>
                       <p>"{req.message}"</p>
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '15px' }}>
+                  <div className="admin-request-actions">
                     <button 
                       className="admin-update-status-btn"
-                      style={{ backgroundColor: '#ffdfdf !important', color: '#721c24 !important', border: '1px solid #f5c6cb' }}
                       onClick={() => {
                         if(window.confirm('Отметить заявку как обработанную и удалить её из БД?')) {
                           onResolveRequest(req.id);

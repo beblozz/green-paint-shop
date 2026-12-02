@@ -11,9 +11,9 @@ function ProductDetail({ allProducts, onBackToCatalog, favoriteItems, onToggleFa
 
   if (!product) {
     return (
-      <div className="product-detail-page font-montserrat" style={{ textAlign: 'center', padding: '100px 0' }}>
+      <div className="product-detail-page product-not-found font-montserrat">
         <h2>Товар не найден</h2>
-        <button className="details-btn" style={{ marginTop: '20px' }} onClick={onBackToCatalog}>Вернуться в каталог</button>
+        <button className="details-btn details-btn-back" onClick={onBackToCatalog}>Вернуться в каталог</button>
       </div>
     );
   }
@@ -35,8 +35,8 @@ function ProductDetail({ allProducts, onBackToCatalog, favoriteItems, onToggleFa
   return (
     <div className="product-detail-page">
       <div className="breadcrumbs font-montserrat">
-        <span onClick={onBackToCatalog} style={{ cursor: 'pointer' }}>Главная</span> &gt; 
-        <span onClick={onBackToCatalog} style={{ cursor: 'pointer' }}> Каталог</span> &gt; 
+        <span className="breadcrumb-link" onClick={onBackToCatalog}>Главная</span> &gt; 
+        <span className="breadcrumb-link" onClick={onBackToCatalog}> Каталог</span> &gt; 
         <span> {isKashpo ? 'Кашпо' : isCare ? 'Для ухода' : 'Растения'}</span> &gt; 
         <span className="current-crumb"> {product.name}</span>
       </div>
@@ -101,13 +101,13 @@ function ProductDetail({ allProducts, onBackToCatalog, favoriteItems, onToggleFa
               }}
             >
               ДОБАВИТЬ В КОРЗИНУ
-              <img src="/images/Shopping Cart.png" alt="Корзина" style={{ width: '24px' }} />
+              <img src="/images/Shopping Cart.png" alt="Корзина" className="add-to-cart-icon" />
             </button>
           </div>
           {!isCare ? (
             <div className="care-icons-plate font-montserrat">
               <div className="care-plate-item">
-                <img src={isKashpo ? "/images/Filter.png" : "/images/Sun.png"} alt="Иконка 1" style={{ width: '20px', height: '20px' }} />
+                <img src={isKashpo ? "/images/Filter.png" : "/images/Sun.png"} alt="Иконка 1" className="care-plate-icon" />
                 <div>
                   <span className="care-label">{isKashpo ? 'Материал -' : 'Освещение -'}</span>
                   <span className="care-value">
@@ -116,14 +116,14 @@ function ProductDetail({ allProducts, onBackToCatalog, favoriteItems, onToggleFa
                 </div>
               </div>
               <div className="care-plate-item">
-                <img src={isKashpo ? "/images/Done.png" : "/images/Water.png"} alt="Иконка 2" style={{ width: '20px', height: '20px' }} />
+                <img src={isKashpo ? "/images/Done.png" : "/images/Water.png"} alt="Иконка 2" className="care-plate-icon" />
                 <div>
                   <span className="care-label">{isKashpo ? 'Дренаж -' : 'Полив -'}</span>
                   <span className="care-value">{isKashpo ? ' возможен' : ' умеренный'}</span>
                 </div>
               </div>
               <div className="care-plate-item">
-                <img src={isKashpo ? "/images/kashpo.png" : "/images/Ruler.png"} alt="Иконка 3" style={{ width: '20px', height: '20px' }} />
+                <img src={isKashpo ? "/images/kashpo.png" : "/images/Ruler.png"} alt="Иконка 3" className="care-plate-icon" />
                 <div>
                   <span className="care-label">{isKashpo ? 'Размер -' : 'Высота -'}</span>
                   <span className="care-value">{isKashpo ? ` ${product.size || 'Среднее'}` : ' 30 см'}</span>
@@ -133,7 +133,7 @@ function ProductDetail({ allProducts, onBackToCatalog, favoriteItems, onToggleFa
           ) : (
             <div className="care-icons-plate font-montserrat">
               <div className="care-plate-item">
-                <img src="/images/Done.png" alt="Качество" style={{ width: '20px', height: '20px' }} />
+                <img src="/images/Done.png" alt="Качество" className="care-plate-icon" />
                 <div>
                   <span className="care-label">Применение -</span>
                   <span className="care-value"> многоразовое</span>

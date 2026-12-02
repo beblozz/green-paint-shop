@@ -63,7 +63,6 @@ function Catalog({ products, onProductClick, onSwitchCategory, onAddToCart, favo
         <div 
           className={`category-item-circle ${selectedCircleCategory === 'РАСТЕНИЯ' ? 'active-circle' : ''}`}
           onClick={() => handleCircleCategoryClick('РАСТЕНИЯ')}
-          style={{ cursor: 'pointer' }}
         >
           <div className="circle-bg"><img src="/images/Hydroponics.png" alt="Растения" /></div>
           <span className="circle-label">РАСТЕНИЯ</span>
@@ -72,7 +71,6 @@ function Catalog({ products, onProductClick, onSwitchCategory, onAddToCart, favo
         <div 
           className={`category-item-circle ${selectedCircleCategory === 'КАШПО' ? 'active-circle' : ''}`}
           onClick={() => handleCircleCategoryClick('КАШПО')}
-          style={{ cursor: 'pointer' }}
         >
           <div className="circle-bg"><img src="/images/kashpo.png" alt="Кашпо" /></div>
           <span className="circle-label">КАШПО</span>
@@ -81,7 +79,6 @@ function Catalog({ products, onProductClick, onSwitchCategory, onAddToCart, favo
         <div 
           className={`category-item-circle ${selectedCircleCategory === 'ДЛЯ УХОДА' ? 'active-circle' : ''}`}
           onClick={() => handleCircleCategoryClick('ДЛЯ УХОДА')}
-          style={{ cursor: 'pointer' }}
         >
           <div className="circle-bg"><img src="/images/Honesty.png" alt="Для ухода" /></div>
           <span className="circle-label">ДЛЯ УХОДА</span>
@@ -90,7 +87,6 @@ function Catalog({ products, onProductClick, onSwitchCategory, onAddToCart, favo
         <div 
           className={`category-item-circle ${selectedCircleCategory === 'УДОБРЕНИЯ' ? 'active-circle' : ''}`}
           onClick={() => handleCircleCategoryClick('УДОБРЕНИЯ')}
-          style={{ cursor: 'pointer' }}
         >
           <div className="circle-bg"><img src="/images/Digestate.png" alt="Удобрения" /></div>
           <span className="circle-label">УДОБРЕНИЯ</span>
@@ -115,7 +111,7 @@ function Catalog({ products, onProductClick, onSwitchCategory, onAddToCart, favo
 
             return (
               <div key={plant.id} className="catalog-product-card">
-                <div className="catalog-img-wrapper" onClick={() => onProductClick(plant)} style={{ cursor: 'pointer' }}>
+                <div className="catalog-img-wrapper" onClick={() => onProductClick(plant)}>
                   <img src={plant.img} alt={plant.name} className="catalog-plant-img" />
                   
                   {(plant.isSale || hasDiscount) && (
@@ -139,7 +135,7 @@ function Catalog({ products, onProductClick, onSwitchCategory, onAddToCart, favo
                   </button>
                 </div>
 
-                <h2 className="catalog-plant-name font-cormorant" onClick={() => onProductClick(plant)} style={{ cursor: 'pointer' }}>
+                <h2 className="catalog-plant-name font-cormorant" onClick={() => onProductClick(plant)}>
                   {plant.name}
                 </h2>
                 
@@ -147,12 +143,12 @@ function Catalog({ products, onProductClick, onSwitchCategory, onAddToCart, favo
                   <div className="catalog-price-block">
                     {hasDiscount ? (
                       <>
-                        <span className="catalog-current-price" style={{ color: '#d9534f' }}>{finalPrice} ₽</span>
+                        <span className="catalog-current-price price-sale">{finalPrice} ₽</span>
                         <span className="catalog-old-price">старая цена: {basePrice} ₽</span>
                       </>
                     ) : plant.isSale ? (
                       <>
-                        <span className="catalog-current-price" style={{ color: '#d9534f' }}>{plant.price}</span>
+                        <span className="catalog-current-price price-sale">{plant.price}</span>
                         <span className="catalog-old-price">старая цена: {plant.oldPrice}</span>
                       </>
                     ) : (

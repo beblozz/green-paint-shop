@@ -112,6 +112,7 @@ body, html {
   font-weight: 500;
   text-align: center;
   white-space: nowrap;
+  text-transform: uppercase;
 }
 
 .main-content {
@@ -4135,10 +4136,11 @@ body, html {
   margin-top: 20px;
 }
 
+/* ФИКСЫ ЦЕНТРОВКИ КОНТЕНТА ДЛЯ ЛЮБОГО ЗУМА */
 #root, .app-container {
   width: 100% !important;
   max-width: 1440px !important;
-  margin: 0 auto !important;
+  margin: 0 auto !important; /* Убирает сдвиги влево */
 }
 
 .main-content, .catalog-page, .contacts-page-container, .product-detail-page, .admin-panel-container {
@@ -4147,34 +4149,319 @@ body, html {
   margin: 0 auto !important;
 }
 
-.user-profile-card {
+
+/* ==========================================================================
+   Стили, вынесенные из JSX-файлов
+   ========================================================================== */
+
+/* Кликабельные блоки */
+.logo-section,
+.cart-plate,
+.profile-plate,
+.category-item-circle,
+.catalog-img-wrapper,
+.catalog-plant-name,
+.favorite-card-img-box,
+.favorite-card-text,
+.breadcrumb-link {
+  cursor: pointer;
+}
+
+/* Шапка */
+.nav-link {
+  text-decoration: none;
+}
+
+/* Каталоги: цены и скидки */
+.catalog-current-price.price-sale {
+  color: #d9534f;
+}
+
+.catalog-price-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.catalog-current-price.price-sale-bold {
+  color: #FF4D4D;
+  font-weight: bold;
+}
+
+.catalog-old-price.catalog-old-price-fert {
+  text-decoration: line-through;
+  color: #A3B1A8;
+  font-size: 13px;
+}
+
+.catalog-discount-badge {
+  background-color: #FF4D4D;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  width: fit-content;
+  font-weight: bold;
+}
+
+.no-products-container.no-products-kashpo {
+  padding: 60px 0;
+}
+
+/* Карточка товара */
+.product-detail-page.product-not-found {
   text-align: center;
+  padding: 100px 0;
+}
+
+.details-btn.details-btn-back {
+  margin-top: 20px;
+}
+
+.add-to-cart-large-btn .add-to-cart-icon {
+  width: 24px;
+}
+
+.care-plate-item .care-plate-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Профиль */
+.favorite-heart-active-btn .favorite-heart-icon {
+  width: 22px;
+}
+
+.avatar-upload-label-circle .avatar-file-input {
+  display: none;
+}
+
+/* Окно «Мои заказы» */
+.modal-overlay.orders-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content.orders-modal-content {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.orders-modal-header {
+  display: flex;
+  justify-content: space-between;
   margin-bottom: 20px;
-  width: 100%;
 }
 
-.user-profile-card h2 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 26px;
-  color: #FFFFFF; 
-  margin: 0 0 5px 0;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  word-break: break-word;
+.orders-modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
 }
 
-.user-profile-card p {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 18px;
-  color: #E8F5EE;
-  margin: 3px 0;
-  font-weight: 400;
-  line-height: 1.4;
-  opacity: 0.9; 
+.orders-modal-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-.user-profile-card p strong {
-  color: #FFFFFF;
-  font-weight: 600;
-  margin-right: 4px;
+.orders-modal-tab {
+  padding: 10px;
+  flex: 1;
+  background-color: #f0f0f0;
+  color: #333;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.orders-modal-tab.active {
+  background-color: #00A352;
+  color: #fff;
+}
+
+.orders-modal-empty {
+  text-align: center;
+  color: #777;
+}
+
+.orders-modal-card {
+  border: 1px solid #e0e0e0;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.orders-modal-card-head {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+}
+
+.orders-modal-status {
+  color: #3A86FF;
+}
+
+.orders-modal-status.received {
+  color: #00A352;
+}
+
+.orders-modal-items {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.orders-modal-item {
+  display: flex;
+  justify-content: space-between;
+  color: #555;
+}
+
+.orders-modal-divider {
+  border: none;
+  border-top: 1px dashed #e0e0e0;
+}
+
+.orders-modal-total {
+  text-align: right;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* Админ-панель: график */
+.admin-chart-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 250px;
+  padding-top: 20px;
+  border-bottom: 2px solid #134E33;
+}
+
+.admin-chart-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.admin-chart-value {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.admin-chart-bar {
+  width: 40px;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.3s ease;
+}
+
+.admin-chart-label {
+  font-size: 14px;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* Админ-панель: товары и цены */
+.admin-products-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.admin-products-actions {
+  display: flex;
+  gap: 15px;
+}
+
+.admin-products-toolbar .admin-products-count {
+  margin: 0;
+  color: #134E33;
+}
+
+.admin-add-form {
+  background: #fff;
+  border: 1px solid #c3ebd4;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.admin-add-form .admin-add-form-title {
+  font-size: 22px;
+  margin: 0 0 15px 0;
+}
+
+.admin-add-form-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.admin-add-form-input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.admin-add-form-input.admin-add-form-input-grow {
+  flex: 1;
+}
+
+.admin-add-form-input.admin-add-form-input-price {
+  width: 150px;
+}
+
+.admin-products-table td.admin-cell-name {
+  font-weight: 500;
+}
+
+.admin-products-table td.admin-cell-nowrap {
+  white-space: nowrap;
+}
+
+.admin-products-table td.admin-cell-final-price {
+  font-weight: bold;
+  color: #134E33;
+}
+
+.admin-products-table td.admin-cell-final-price.discounted {
+  color: #d9534f;
+}
+
+/* Админ-панель: обращения клиентов */
+.admin-orders-container .admin-empty-text {
+  text-align: center;
+  color: #666;
+}
+
+.admin-order-body .admin-request-contact {
+  color: #00A352;
+  font-weight: bold;
+}
+
+.admin-order-delivery-text.admin-request-text {
+  border-left-color: #d9534f;
+}
+
+.admin-request-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 15px;
 }

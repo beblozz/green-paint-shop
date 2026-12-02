@@ -38,15 +38,15 @@ function FavoritesSection({ favoriteItems, onProductClick, onToggleFavorite, onA
             {visibleItems.map((item) => (
               <div key={item.id} className="favorite-card-item font-montserrat">
                 <button className="favorite-heart-active-btn" onClick={() => onToggleFavorite(item)}>
-                  <img src="/images/Heart_zeleni.png" alt="Удалить" style={{ width: '22px' }} />
+                  <img src="/images/Heart_zeleni.png" alt="Удалить" className="favorite-heart-icon" />
                 </button>
                 
-                <div className="favorite-card-img-box" onClick={() => onProductClick(item)} style={{ cursor: 'pointer' }}>
+                <div className="favorite-card-img-box" onClick={() => onProductClick(item)}>
                   <img src={item.img} alt={item.name} />
                 </div>
                 
                 <div className="favorite-card-info-row">
-                  <div className="favorite-card-text" onClick={() => onProductClick(item)} style={{ cursor: 'pointer' }}>
+                  <div className="favorite-card-text" onClick={() => onProductClick(item)}>
                     <span className="favorite-item-name">{item.name}</span>
                     <span className="favorite-item-price">{item.price}</span>
                   </div>
@@ -199,7 +199,7 @@ function Profile({ user, favoriteItems = [], onProductClick, onLogout, onUpdateA
                 type="file" 
                 accept="image/*" 
                 onChange={handleFileChange} 
-                style={{ display: 'none' }} 
+                className="avatar-file-input" 
               />
               <div className="avatar-circle">
                 {user && user.avatar ? (
@@ -215,6 +215,7 @@ function Profile({ user, favoriteItems = [], onProductClick, onLogout, onUpdateA
                 <h2>{profileData?.login_user || currentUser.username || "Загрузка..."}</h2>
                 <p>{profileData?.email || currentUser.email || "Email не указан"}</p>
                 <p><strong>Тел:</strong> {profileData?.phone || "Не указан"}</p>
+                <p><strong>Адрес:</strong> {profileData?.address || "Адрес не указан"}</p>
               </div>
             </div>
           </div>
@@ -301,7 +302,7 @@ function Profile({ user, favoriteItems = [], onProductClick, onLogout, onUpdateA
                       <span className={`status-badge ${order.order_status || order.status}`}>{order.order_status || order.status}</span>
                     </div>
                     <p className="order-date">Дата: {order.order_date ? new Date(order.order_date).toLocaleDateString() : order.date}</p>
-                    <p className="order-address">{order.address}</p>
+                    <p className="order-address">Адрес доставки: {order.address}</p>
                     {order.items && (
                       <div className="order-products-list">
                         {order.items.map((item, index) => (

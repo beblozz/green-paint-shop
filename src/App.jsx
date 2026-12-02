@@ -320,36 +320,36 @@ function App() {
       <div className="app-container">
         <header className="site-header">
           <div className="header-content">
-            <div className="logo-section" onClick={() => { setCurrentPage('main'); setSelectedProduct(null); navigate('/'); }} style={{ cursor: 'pointer' }}>
+            <div className="logo-section" onClick={() => { setCurrentPage('main'); setSelectedProduct(null); navigate('/'); }}>
               <img src="/images/logo.png" alt="Логотип" className="site-logo" />
             </div>
 
             <nav className="navigation font-cormorant">
-              <Link to="/catalog" style={{ textDecoration: 'none' }}>
+              <Link to="/catalog" className="nav-link">
                 <button className="nav-btn btn-catalog">КАТАЛОГ</button>
               </Link>
               
-              <Link to="/care" style={{ textDecoration: 'none' }}>
+              <Link to="/care" className="nav-link">
                 <button className="nav-btn btn-care two-lines">
                   УХОД<br/>ЗА РАСТЕНИЯМИ
                 </button>
               </Link>
               
-              <Link to="/contacts" style={{ textDecoration: 'none' }}>
+              <Link to="/contacts" className="nav-link">
                 <button className="nav-btn btn-contacts">КОНТАКТЫ</button>
               </Link>
             </nav>
 
             <div className="header-right-tools">
-              <div className="cart-plate" onClick={() => navigate('/cart')} style={{ cursor: 'pointer' }}>
+              <div className="cart-plate" onClick={() => navigate('/cart')}>
                 <img src="/images/Shopping Cart.png" alt="Корзина" className="cart-icon-header" />
                 {cartItems.length > 0 && <span className="cart-badge-count">{cartItems.length}</span>}
               </div>
 
-              <div className="profile-plate" onClick={handleProfileHeaderClick} style={{ cursor: 'pointer' }}>
+              <div className="profile-plate" onClick={handleProfileHeaderClick}>
                 <div className="profile-section">
                   <img src="/images/Profile.png" alt="Личный кабинет" className="profile-icon" />
-                  <span className="profile-text" style={{ textTransform: 'uppercase' }}>
+                  <span className="profile-text">
                     {currentUser ? (currentUser.isAdmin ? 'АДМИН ПАНЕЛЬ' : currentUser.username || currentUser.login) : 
                      adminUser ? 'АДМИН ПАНЕЛЬ' : 'личный кабинет'}
                   </span>

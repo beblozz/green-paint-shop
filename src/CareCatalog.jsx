@@ -44,7 +44,6 @@ function CareCatalog({ products, onProductClick, onSwitchCategory, onAddToCart, 
               key={idx} 
               className={`category-item-circle ${name === 'ДЛЯ УХОДА' ? 'active-circle' : ''}`} 
               onClick={() => onSwitchCategory(name)}
-              style={{ cursor: 'pointer' }}
             >
               <div className="circle-bg"><img src={`/images/${imgs[idx]}`} alt={name} /></div>
               <span className="circle-label">{name}</span>
@@ -72,7 +71,7 @@ function CareCatalog({ products, onProductClick, onSwitchCategory, onAddToCart, 
 
             return (
               <div key={prod.id} className="catalog-product-card">
-                <div className="catalog-img-wrapper" onClick={() => onProductClick(prod)} style={{ cursor: 'pointer' }}>
+                <div className="catalog-img-wrapper" onClick={() => onProductClick(prod)}>
                   <img src={prod.img} alt={prod.name} className="catalog-plant-img" />
                   {(prod.isSale || hasDiscount) && (
                     <div className="catalog-sale-badge"><span>{hasDiscount ? `-${discount}%` : 'SALE'}</span></div>
@@ -92,14 +91,14 @@ function CareCatalog({ products, onProductClick, onSwitchCategory, onAddToCart, 
                     />
                   </button>
                 </div>
-                <h2 className="catalog-plant-name font-cormorant" onClick={() => onProductClick(prod)} style={{ cursor: 'pointer' }}>
+                <h2 className="catalog-plant-name font-cormorant" onClick={() => onProductClick(prod)}>
                   {prod.name}
                 </h2>
                 <div className="catalog-card-bottom">
                   <div className="catalog-price-block">
                     {hasDiscount ? (
                       <>
-                        <span className="catalog-current-price" style={{ color: '#d9534f' }}>{finalPrice} ₽</span>
+                        <span className="catalog-current-price price-sale">{finalPrice} ₽</span>
                         <span className="catalog-old-price">старая цена: {basePrice} ₽</span>
                       </>
                     ) : (

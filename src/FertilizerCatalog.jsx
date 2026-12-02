@@ -40,7 +40,6 @@ function FertilizerCatalog({ products, onProductClick, onSwitchCategory, onAddTo
               key={idx} 
               className={`category-item-circle ${name === 'УДОБРЕНИЯ' ? 'active-circle' : ''}`} 
               onClick={() => onSwitchCategory(name)}
-              style={{ cursor: 'pointer' }}
             >
               <div className="circle-bg"><img src={`/images/${imgs[idx]}`} alt={name} /></div>
               <span className="circle-label">{name}</span>
@@ -64,7 +63,7 @@ function FertilizerCatalog({ products, onProductClick, onSwitchCategory, onAddTo
 
             return (
               <div key={prod.id} className="catalog-product-card">
-                <div className="catalog-img-wrapper" onClick={() => onProductClick(prod)} style={{ cursor: 'pointer' }}>
+                <div className="catalog-img-wrapper" onClick={() => onProductClick(prod)}>
                   <img src={prod.img} alt={prod.name} className="catalog-plant-img" />
                   {prod.isSale && <div className="catalog-sale-badge"><span>SALE</span></div>}
 
@@ -82,7 +81,7 @@ function FertilizerCatalog({ products, onProductClick, onSwitchCategory, onAddTo
                     />
                   </button>
                 </div>
-                <h2 className="catalog-plant-name font-cormorant" onClick={() => onProductClick(prod)} style={{ cursor: 'pointer' }}>
+                <h2 className="catalog-plant-name font-cormorant" onClick={() => onProductClick(prod)}>
                   {prod.name}
                 </h2>
                 <div className="catalog-card-bottom">
@@ -94,14 +93,14 @@ function FertilizerCatalog({ products, onProductClick, onSwitchCategory, onAddTo
                       if (discountPercent > 0) {
                         const finalPrice = applyDiscount(cleanPrice, discountPercent);
                         return (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                            <span className="catalog-current-price" style={{ color: '#FF4D4D', fontWeight: 'bold' }}>
+                          <div className="catalog-price-stack">
+                            <span className="catalog-current-price price-sale-bold">
                               {finalPrice} ₽
                             </span>
-                            <span className="catalog-old-price" style={{ textDecoration: 'line-through', color: '#A3B1A8', fontSize: '13px' }}>
+                            <span className="catalog-old-price catalog-old-price-fert">
                               старая цена: {prod.price}
                             </span>
-                            <span style={{ backgroundColor: '#FF4D4D', color: '#fff', padding: '2px 6px', borderRadius: '4px', fontSize: '11px', width: 'fit-content', fontWeight: 'bold' }}>
+                            <span className="catalog-discount-badge">
                               -{discountPercent}%
                             </span>
                           </div>

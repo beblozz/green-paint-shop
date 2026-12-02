@@ -39,19 +39,19 @@ function KashpoCatalog({ products, onProductClick, onSwitchCategory, onAddToCart
   return (
     <div className="catalog-page">
       <section className="categories-section">
-        <div className="category-item-circle" onClick={() => onSwitchCategory('РАСТЕНИЯ')} style={{ cursor: 'pointer' }}>
+        <div className="category-item-circle" onClick={() => onSwitchCategory('РАСТЕНИЯ')}>
           <div className="circle-bg"><img src="/images/Hydroponics.png" alt="Растения" /></div>
           <span className="circle-label">РАСТЕНИЯ</span>
         </div>
-        <div className="category-item-circle active-circle" onClick={() => onSwitchCategory('КАШПО')} style={{ cursor: 'pointer' }}>
+        <div className="category-item-circle active-circle" onClick={() => onSwitchCategory('КАШПО')}>
           <div className="circle-bg"><img src="/images/kashpo.png" alt="Кашпо" /></div>
           <span className="circle-label">КАШПО</span>
         </div>
-        <div className="category-item-circle" onClick={() => onSwitchCategory('ДЛЯ УХОДА')} style={{ cursor: 'pointer' }}>
+        <div className="category-item-circle" onClick={() => onSwitchCategory('ДЛЯ УХОДА')}>
           <div className="circle-bg"><img src="/images/Honesty.png" alt="Для ухода" /></div>
           <span className="circle-label">ДЛЯ УХОДА</span>
         </div>
-        <div className="category-item-circle" onClick={() => onSwitchCategory('УДОБРЕНИЯ')} style={{ cursor: 'pointer' }}>
+        <div className="category-item-circle" onClick={() => onSwitchCategory('УДОБРЕНИЯ')}>
           <div className="circle-bg"><img src="/images/Digestate.png" alt="Удобрения" /></div>
           <span className="circle-label">УДОБРЕНИЯ</span>
         </div>
@@ -73,7 +73,7 @@ function KashpoCatalog({ products, onProductClick, onSwitchCategory, onAddToCart
 
             return (
               <div key={kashpo.id} className="catalog-product-card kashpo-card">
-                <div className="catalog-img-wrapper" onClick={() => onProductClick(kashpo)} style={{ cursor: 'pointer' }}>
+                <div className="catalog-img-wrapper" onClick={() => onProductClick(kashpo)}>
                   <img src={kashpo.img} alt={kashpo.name} className="catalog-plant-img" />
                   {(kashpo.isSale || hasDiscount) && (
                     <div className="catalog-sale-badge"><span>{hasDiscount ? `-${discount}%` : 'SALE'}</span></div>
@@ -92,14 +92,14 @@ function KashpoCatalog({ products, onProductClick, onSwitchCategory, onAddToCart
                     />
                   </button>
                 </div>
-                <h2 className="catalog-plant-name font-cormorant" onClick={() => onProductClick(kashpo)} style={{ cursor: 'pointer' }}>
+                <h2 className="catalog-plant-name font-cormorant" onClick={() => onProductClick(kashpo)}>
                   {kashpo.name}
                 </h2>
                 <div className="catalog-card-bottom">
                   <div className="catalog-price-block">
                     {hasDiscount ? (
                       <>
-                        <span className="catalog-current-price" style={{ color: '#d9534f' }}>{finalPrice} ₽</span>
+                        <span className="catalog-current-price price-sale">{finalPrice} ₽</span>
                         <span className="catalog-old-price">старая цена: {basePrice} ₽</span>
                       </>
                     ) : (
@@ -121,7 +121,7 @@ function KashpoCatalog({ products, onProductClick, onSwitchCategory, onAddToCart
             );
           })
         ) : (
-          <div className="no-products-container font-montserrat" style={{ gridColumn: '1 / -1', padding: '60px 0', textAlign: 'center' }}>
+          <div className="no-products-container no-products-kashpo font-montserrat">
             <p className="no-products-message">По выбранным фильтрам кашпо не найдено.</p>
           </div>
         )}
